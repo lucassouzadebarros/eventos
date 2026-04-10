@@ -3,6 +3,7 @@ package com.desafio.eventos.controlador;
 import com.desafio.eventos.dto.RequisicaoEvento;
 import com.desafio.eventos.dto.RespostaEvento;
 import com.desafio.eventos.servico.EventoServico;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -39,13 +40,13 @@ public class EventoControlador {
     }
 
     @PostMapping
-    public ResponseEntity<RespostaEvento> criarEvento(@RequestBody RequisicaoEvento requisicao) {
+    public ResponseEntity<RespostaEvento> criarEvento(@Valid @RequestBody RequisicaoEvento requisicao) {
         RespostaEvento resposta = eventoServico.criarEvento(requisicao);
         return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
     }
 
     @PutMapping("/{id}")
-    public RespostaEvento atualizarEvento(@PathVariable Long id, @RequestBody RequisicaoEvento requisicao) {
+    public RespostaEvento atualizarEvento(@PathVariable Long id, @Valid @RequestBody RequisicaoEvento requisicao) {
         return eventoServico.atualizarEvento(id, requisicao);
     }
 
