@@ -27,8 +27,7 @@ public class EventoServico {
 
     @Transactional(readOnly = true)
     public RespostaEvento buscarEventoPorId(Long id) {
-        Evento evento = eventoRepositorio.findByIdAndDeletadoFalse(id)
-            .orElseThrow(() -> new EventoNaoEncontradoException(id));
+        Evento evento = buscarEntidadeAtiva(id);
         return converterParaResposta(evento);
     }
 
@@ -42,11 +41,22 @@ public class EventoServico {
 
     @Transactional
     public RespostaEvento atualizarEvento(Long id, RequisicaoEvento requisicao) {
-        Evento evento = eventoRepositorio.findByIdAndDeletadoFalse(id)
-            .orElseThrow(() -> new EventoNaoEncontradoException(id));
+        Evento evento = buscarEntidadeAtiva(id);
         preencherEvento(evento, requisicao);
         Evento atualizado = eventoRepositorio.save(evento);
         return converterParaResposta(atualizado);
+    }
+
+    @Transactional
+    public void excluirEvento(Long id) {
+        Evento evento = buscarEntidadeAtiva(id);
+        evento.setDeletado(true);
+        eventoRepositorio.save(evento);
+    }
+
+    private Evento buscarEntidadeAtiva(Long id) {
+        return eventoRepositorio.findByIdAndDeletadoFalse(id)
+            .orElseThrow(() -> new EventoNaoEncontradoException(id));
     }
 
     private void preencherEvento(Evento evento, RequisicaoEvento requisicao) {
