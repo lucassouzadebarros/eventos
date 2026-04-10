@@ -40,6 +40,15 @@ public class EventoServico {
         return converterParaResposta(salvo);
     }
 
+    @Transactional
+    public RespostaEvento atualizarEvento(Long id, RequisicaoEvento requisicao) {
+        Evento evento = eventoRepositorio.findByIdAndDeletadoFalse(id)
+            .orElseThrow(() -> new EventoNaoEncontradoException(id));
+        preencherEvento(evento, requisicao);
+        Evento atualizado = eventoRepositorio.save(evento);
+        return converterParaResposta(atualizado);
+    }
+
     private void preencherEvento(Evento evento, RequisicaoEvento requisicao) {
         evento.setTitulo(requisicao.titulo());
         evento.setDescricao(requisicao.descricao());
