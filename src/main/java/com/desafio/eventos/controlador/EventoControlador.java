@@ -1,0 +1,26 @@
+package com.desafio.eventos.controlador;
+
+import com.desafio.eventos.dto.RespostaEvento;
+import com.desafio.eventos.servico.EventoServico;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/events")
+public class EventoControlador {
+
+    private final EventoServico eventoServico;
+
+    public EventoControlador(EventoServico eventoServico) {
+        this.eventoServico = eventoServico;
+    }
+
+    @GetMapping
+    public Page<RespostaEvento> listarEventos(@PageableDefault(size = 10) Pageable paginacao) {
+        return eventoServico.listarEventos(paginacao);
+    }
+}
