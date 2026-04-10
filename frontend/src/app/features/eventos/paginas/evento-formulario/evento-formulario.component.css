@@ -1,0 +1,10 @@
+.formulario-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 1.5rem;
+}
+
+.campo-erro {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin-top: 0.35rem;
+}

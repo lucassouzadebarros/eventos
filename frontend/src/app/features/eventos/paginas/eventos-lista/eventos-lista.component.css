@@ -1,0 +1,11 @@
+.hero {
+  background:
+    linear-gradient(135deg, rgba(255, 247, 237, 0.98), rgba(255, 237, 213, 0.92)),
+    linear-gradient(135deg, #7c2d12, #ea580c);
+  border: 1px solid rgba(194, 65, 12, 0.15);
+}
+
+.cartao-evento {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 1.25rem;
+}
