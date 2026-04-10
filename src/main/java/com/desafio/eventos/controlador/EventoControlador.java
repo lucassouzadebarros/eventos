@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,5 +23,10 @@ public class EventoControlador {
     @GetMapping
     public Page<RespostaEvento> listarEventos(@PageableDefault(size = 10) Pageable paginacao) {
         return eventoServico.listarEventos(paginacao);
+    }
+
+    @GetMapping("/{id}")
+    public RespostaEvento buscarEventoPorId(@PathVariable Long id) {
+        return eventoServico.buscarEventoPorId(id);
     }
 }

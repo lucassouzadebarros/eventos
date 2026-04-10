@@ -2,6 +2,7 @@ package com.desafio.eventos.servico;
 
 import com.desafio.eventos.dto.RespostaEvento;
 import com.desafio.eventos.entidade.Evento;
+import com.desafio.eventos.excecao.EventoNaoEncontradoException;
 import com.desafio.eventos.repositorio.EventoRepositorio;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,6 +22,13 @@ public class EventoServico {
     public Page<RespostaEvento> listarEventos(Pageable pageable) {
         return eventoRepositorio.findByDeletadoFalse(pageable)
             .map(this::converterParaResposta);
+    }
+
+    @Transactional(readOnly = true)
+    public RespostaEvento buscarEventoPorId(Long id) {
+        Evento evento = eventoRepositorio.findByIdAndDeletadoFalse(id)
+            .orElseThrow(() -> new EventoNaoEncontradoException(id));
+        return converterParaResposta(evento);
     }
 
     private RespostaEvento converterParaResposta(Evento evento) {
