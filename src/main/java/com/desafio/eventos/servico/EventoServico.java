@@ -1,5 +1,6 @@
 package com.desafio.eventos.servico;
 
+import com.desafio.eventos.dto.RequisicaoEvento;
 import com.desafio.eventos.dto.RespostaEvento;
 import com.desafio.eventos.entidade.Evento;
 import com.desafio.eventos.excecao.EventoNaoEncontradoException;
@@ -29,6 +30,21 @@ public class EventoServico {
         Evento evento = eventoRepositorio.findByIdAndDeletadoFalse(id)
             .orElseThrow(() -> new EventoNaoEncontradoException(id));
         return converterParaResposta(evento);
+    }
+
+    @Transactional
+    public RespostaEvento criarEvento(RequisicaoEvento requisicao) {
+        Evento evento = new Evento();
+        preencherEvento(evento, requisicao);
+        Evento salvo = eventoRepositorio.save(evento);
+        return converterParaResposta(salvo);
+    }
+
+    private void preencherEvento(Evento evento, RequisicaoEvento requisicao) {
+        evento.setTitulo(requisicao.titulo());
+        evento.setDescricao(requisicao.descricao());
+        evento.setDataHora(requisicao.dataHora());
+        evento.setLocal(requisicao.local());
     }
 
     private RespostaEvento converterParaResposta(Evento evento) {
