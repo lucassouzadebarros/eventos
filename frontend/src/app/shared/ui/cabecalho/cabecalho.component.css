@@ -1,0 +1,13 @@
+.barra-topo {
+  background: linear-gradient(120deg, #7c2d12, #c2410c);
+}
+
+.marca {
+  color: #fff7ed;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.marca:hover {
+  color: #ffedd5;
+}

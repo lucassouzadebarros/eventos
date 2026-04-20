@@ -1,0 +1,143 @@
+{
+  "info": {
+    "_postman_id": "d2c3f91f-5db3-4da0-b9ad-9bc5461bc0b1",
+    "name": "Eventos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "codex"
+  },
+  "item": [
+    {
+      "name": "Listar eventos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/events?page=0&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Retorna a lista paginada de eventos ativos."
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar evento por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/events/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        },
+        "description": "Busca os detalhes de um evento pelo id."
+      },
+      "response": []
+    },
+    {
+      "name": "Criar evento",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Semana da Tecnologia\",\n  \"descricao\": \"Evento com palestras e networking\",\n  \"dataHora\": \"2099-10-10T09:00:00\",\n  \"local\": \"Centro de Convencoes\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events"
+          ]
+        },
+        "description": "Cria um novo evento."
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar evento",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Semana da Tecnologia 2026\",\n  \"descricao\": \"Evento atualizado com trilhas praticas\",\n  \"dataHora\": \"2099-10-11T14:00:00\",\n  \"local\": \"Expo Center Norte\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        },
+        "description": "Atualiza um evento existente."
+      },
+      "response": []
+    },
+    {
+      "name": "Excluir evento",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/events/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        },
+        "description": "Realiza soft delete do evento."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

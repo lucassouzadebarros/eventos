@@ -1,27 +1,53 @@
 services:
-  postgres:
+  db:
     image: postgres:16-alpine
-    container_name: eventos-postgres
+    container_name: eventos-db
+    env_file:
+      - .env
     environment:
-      POSTGRES_DB: eventos
-      POSTGRES_USER: eventos
-      POSTGRES_PASSWORD: eventos123
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
       - dados-postgres:/var/lib/postgresql/data
+    networks:
+      - rede-eventos
 
-  api:
-    build: .
-    container_name: eventos-api
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eventos-backend
+    env_file:
+      - .env
     depends_on:
-      - postgres
+      - db
     environment:
-      DB_URL: jdbc:postgresql://postgres:5432/eventos
-      DB_USERNAME: eventos
-      DB_PASSWORD: eventos123
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "8080:8080"
+      - "${BACKEND_PORT}:8080"
+    networks:
+      - rede-eventos
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: eventos-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT}:80"
+    networks:
+      - rede-eventos
 
 volumes:
   dados-postgres:
+
+networks:
+  rede-eventos:
+    driver: bridge

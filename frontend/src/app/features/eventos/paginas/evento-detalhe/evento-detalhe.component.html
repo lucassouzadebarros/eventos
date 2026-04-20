@@ -1,0 +1,39 @@
+<section class="container">
+  <div class="mb-4">
+    <a routerLink="/events" class="btn btn-link ps-0">Voltar para a lista</a>
+  </div>
+
+  <div *ngIf="mensagemErro" class="alert alert-danger">{{ mensagemErro }}</div>
+  <app-carregando *ngIf="carregando" mensagem="Carregando detalhes do evento..."></app-carregando>
+
+  <article *ngIf="!carregando && evento" class="card border-0 shadow-sm detalhe-card">
+    <div class="card-body p-4 p-lg-5">
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+        <div>
+          <p class="text-uppercase text-secondary small fw-semibold mb-2">{{ formatarData(evento.dataHora) }}</p>
+          <h1 class="display-6 mb-2">{{ evento.titulo }}</h1>
+          <p class="lead text-secondary mb-0">{{ evento.local }}</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-secondary" [routerLink]="['/events', evento.id, 'edit']">Editar</a>
+          <a class="btn btn-primary" routerLink="/events/new">Novo evento</a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <h2 class="h5">Descricao</h2>
+          <p class="text-secondary mb-0">{{ evento.descricao }}</p>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="bloco-meta rounded-4 p-4">
+            <h2 class="h6 text-uppercase text-secondary">Informacoes</h2>
+            <p class="mb-2"><strong>ID:</strong> {{ evento.id }}</p>
+            <p class="mb-2"><strong>Data e hora:</strong> {{ formatarData(evento.dataHora) }}</p>
+            <p class="mb-0"><strong>Local:</strong> {{ evento.local }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

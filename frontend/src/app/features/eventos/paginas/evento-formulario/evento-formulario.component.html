@@ -1,0 +1,69 @@
+<section class="container">
+  <div class="mb-4">
+    <a routerLink="/events" class="btn btn-link ps-0">Voltar para a lista</a>
+  </div>
+
+  <div *ngIf="mensagemErro" class="alert alert-danger">{{ mensagemErro }}</div>
+  <app-carregando *ngIf="carregando" mensagem="Preparando formulario..."></app-carregando>
+
+  <div *ngIf="!carregando" class="row justify-content-center">
+    <div class="col-12 col-xl-9">
+      <div class="card border-0 shadow-sm formulario-card">
+        <div class="card-body p-4 p-lg-5">
+          <div class="mb-4">
+            <span class="badge text-bg-light border mb-2">{{ modoEdicao ? 'Edicao' : 'Novo cadastro' }}</span>
+            <h1 class="h2 mb-2">{{ modoEdicao ? 'Editar evento' : 'Cadastrar evento' }}</h1>
+            <p class="text-secondary mb-0">Preencha os campos abaixo para manter a agenda de eventos atualizada.</p>
+          </div>
+
+          <form [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="titulo">Titulo</label>
+                <input id="titulo" type="text" class="form-control" formControlName="titulo">
+                <div class="campo-erro" *ngIf="formulario.controls.titulo.touched && formulario.controls.titulo.invalid">
+                  Informe um titulo com ate 100 caracteres.
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-6">
+                <label class="form-label" for="dataHora">Data e hora</label>
+                <input id="dataHora" type="datetime-local" class="form-control" formControlName="dataHora">
+                <div class="campo-erro" *ngIf="formulario.controls.dataHora.touched && formulario.controls.dataHora.invalid">
+                  Informe uma data e hora validas.
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-6">
+                <label class="form-label" for="local">Local</label>
+                <input id="local" type="text" class="form-control" formControlName="local">
+                <div class="campo-erro" *ngIf="formulario.controls.local.touched && formulario.controls.local.invalid">
+                  Informe um local com ate 200 caracteres.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="descricao">Descricao</label>
+                <textarea id="descricao" class="form-control" rows="6" formControlName="descricao"></textarea>
+                <div class="campo-erro" *ngIf="formulario.controls.descricao.touched && formulario.controls.descricao.invalid">
+                  Informe uma descricao com ate 1000 caracteres.
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-primary" type="submit" [disabled]="salvando">
+                <span *ngIf="!salvando">{{ modoEdicao ? 'Salvar alteracoes' : 'Cadastrar evento' }}</span>
+                <span *ngIf="salvando" class="d-inline-flex align-items-center gap-2">
+                  <span class="spinner-border spinner-border-sm"></span>
+                  Salvando...
+                </span>
+              </button>
+              <a class="btn btn-outline-secondary" routerLink="/events">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

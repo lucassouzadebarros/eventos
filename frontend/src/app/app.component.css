@@ -1,0 +1,10 @@
+.layout-raiz {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(226, 186, 114, 0.35), transparent 28%),
+    linear-gradient(180deg, #f6f0e3 0%, #f8f7f4 100%);
+}
+
+.conteudo-principal {
+  padding: 2rem 0 4rem;
+}

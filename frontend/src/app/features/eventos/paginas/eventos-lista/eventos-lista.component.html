@@ -1,0 +1,59 @@
+<section class="container">
+  <div class="hero rounded-4 p-4 p-lg-5 mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+      <div>
+        <span class="badge text-bg-light mb-2">Painel</span>
+        <h1 class="display-6 mb-2">Eventos cadastrados</h1>
+        <p class="mb-0 text-secondary">Acompanhe a agenda, visualize detalhes e mantenha os dados atualizados.</p>
+      </div>
+      <a routerLink="/events/new" class="btn btn-primary btn-lg">Cadastrar evento</a>
+    </div>
+  </div>
+
+  <div *ngIf="mensagemErro" class="alert alert-danger">{{ mensagemErro }}</div>
+  <app-carregando *ngIf="carregando" mensagem="Buscando eventos..."></app-carregando>
+
+  <div *ngIf="!carregando" class="row g-4">
+    <div *ngFor="let evento of eventos" class="col-12 col-lg-6">
+      <article class="card h-100 border-0 shadow-sm cartao-evento">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <div>
+              <p class="text-uppercase text-secondary small fw-semibold mb-1">{{ formatarData(evento.dataHora) }}</p>
+              <h2 class="h4 mb-0">{{ evento.titulo }}</h2>
+            </div>
+            <span class="badge text-bg-warning-subtle text-warning-emphasis">Agenda</span>
+          </div>
+
+          <p class="text-secondary">{{ evento.descricao }}</p>
+          <p class="mb-4"><strong>Local:</strong> {{ evento.local }}</p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" [routerLink]="['/events', evento.id]">Detalhes</a>
+            <a class="btn btn-outline-secondary" [routerLink]="['/events', evento.id, 'edit']">Editar</a>
+            <button class="btn btn-outline-danger" type="button" (click)="excluir(evento.id)">Excluir</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div *ngIf="!carregando && !eventos.length" class="alert alert-light border mt-4">
+    Nenhum evento foi encontrado.
+  </div>
+
+  <div *ngIf="!carregando && totalPaginas > 0" class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-4">
+    <span class="text-secondary">Total de eventos: {{ totalElementos }}</span>
+    <div class="btn-group">
+      <button class="btn btn-outline-secondary" type="button" [disabled]="paginaAtual === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <button class="btn btn-outline-secondary" type="button" disabled>
+        Pagina {{ paginaAtual + 1 }} de {{ totalPaginas }}
+      </button>
+      <button class="btn btn-outline-secondary" type="button" [disabled]="paginaAtual + 1 >= totalPaginas" (click)="proximaPagina()">
+        Proxima
+      </button>
+    </div>
+  </div>
+</section>
